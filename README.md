@@ -8,6 +8,8 @@ DevProof AI is designed to assist developers in identifying and fixing issues in
 
 It combines local AI models, static analysis, logical bug detection, test analysis, and regression testing to create a controlled code review and repair workflow.
 
+The system uses locally running AI models through Ollama, allowing developers to perform code analysis without depending on paid cloud AI APIs.
+
 ## Key Features
 
 - Automated Python repository scanning
@@ -22,10 +24,11 @@ It combines local AI models, static analysis, logical bug detection, test analys
 - Full regression testing
 - Human approval before applying changes
 - Safe file modification with original-file snapshot verification
+- Automated test suite for core components
 
 ## Architecture
 
-The DevProof AI workflow:
+DevProof AI follows a multi-stage code review and repair workflow.
 
 1. Repository Scanner
 2. Baseline Regression Testing
@@ -42,19 +45,22 @@ The DevProof AI workflow:
 13. Human Approval Agent
 14. Safe File Applier
 
+Each component performs a specific task to help ensure that proposed code changes are checked before they are applied.
+
 ## Technologies Used
 
-- Python
+- Python 3.12
 - Ollama
 - Qwen 2.5 Coder
 - LangChain
 - Pytest
 - Ruff
+- AST-based code analysis
 
 ## Project Structure
 
 ```text
-DevProof AI/
+DevProof-AI/
 │
 ├── agents/
 │   ├── approval_agent.py
@@ -78,12 +84,16 @@ DevProof AI/
 │   └── test_context_analyzer.py
 │
 ├── results/
-│   ├── repository_review_report.json
-│   ├── regression_report.json
-│   └── approval_log.json
+│   └── code_review_report.md
 │
 ├── tests/
+│
+├── assets/
+│   └── test-results.png
+│
+├── .gitignore
 ├── README.md
+├── pyproject.toml
 └── requirements.txt
 ```
 
@@ -94,8 +104,8 @@ DevProof AI/
 ### 1. Clone the repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
-cd "DevProof AI"
+git clone https://github.com/Ayush029513/DevProof-AI.git
+cd DevProof-AI
 ```
 
 ### 2. Create a virtual environment
@@ -146,11 +156,24 @@ Execute the complete test suite:
 python -m pytest -v
 ```
 
-Check code quality:
+Check code quality using Ruff:
 
 ```bash
 ruff check .
 ```
+
+## Test Results
+
+DevProof AI currently has **56 automated tests, all passing**.
+
+Latest test execution:
+
+- Total tests: 56
+- Passed: 56
+- Failed: 0
+- Execution time: 10.41 seconds
+
+![DevProof AI Test Results](assets/test-results.png)
 
 ## Safety Mechanism
 
@@ -161,6 +184,7 @@ DevProof AI follows a controlled repair workflow.
 - Targeted and full regression tests are used to verify changes.
 - Human approval is required before applying a proposed fix.
 - Original file snapshots are checked before safe application.
+- Unsafe or unvalidated modifications are rejected.
 
 The system is designed to prevent unvalidated changes from being applied automatically.
 
@@ -176,3 +200,9 @@ The goal of DevProof AI is to build a reliable local AI development assistant th
 - Better reporting and visualization
 - Developer-friendly interface
 - Git integration
+
+## Author
+
+**Ayush Gharpinde**
+
+GitHub: https://github.com/Ayush029513
