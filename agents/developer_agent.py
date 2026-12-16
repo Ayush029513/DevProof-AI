@@ -440,7 +440,7 @@ If no safe fix is possible:
 
             result = self.extract_json(content)
 
-        except Exception as error:
+        except (ValueError, TypeError, RuntimeError, OSError) as error:
             return {
                 "status": "ERROR",
                 "file": str(path),
