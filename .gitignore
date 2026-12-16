@@ -1,0 +1,16 @@
+﻿.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.env
+*.log
+
+# Local and machine-specific files
+System.Collections.Hashtable
+.vscode/
+
+# Generated reports may contain local paths
+results/*.json
+
