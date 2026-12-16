@@ -47,6 +47,10 @@ DevProof AI follows a multi-stage code review and repair workflow.
 
 Each component performs a specific task to help ensure that proposed code changes are checked before they are applied.
 
+### Architecture Diagram
+
+![DevProof AI Architecture](assets/architecture.png)
+
 ## Technologies Used
 
 - Python 3.12
